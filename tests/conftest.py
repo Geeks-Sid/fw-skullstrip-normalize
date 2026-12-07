@@ -53,7 +53,7 @@ def gear(tmp_path, monkeypatch):
     acq.reload.return_value = acq
     acq.uploaded = {}
 
-    def upload_file(path, **kwargs):
+    def upload_file(path):  # strict: the real SDK takes no other arguments here
         acq.uploaded["name"] = os.path.basename(path)
         acq.uploaded["data"] = np.asarray(nib.load(path).dataobj)
 
